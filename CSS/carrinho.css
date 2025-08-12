@@ -1,0 +1,565 @@
+/* CSS específico para a página do carrinho */
+
+/* Container principal do carrinho */
+.carrinho-container {
+    margin-top: 100px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    min-height: calc(100vh - 100px);
+}
+
+/* Seção dos itens do carrinho */
+.carrinho-itens {
+    background: var(--vidro);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--vidro-borda);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    height: fit-content;
+}
+
+.carrinho-itens h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--claro);
+    margin-bottom: 2rem;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+}
+
+.carrinho-itens h2::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    border-radius: 2px;
+}
+
+/* Estado vazio do carrinho */
+.carrinho-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+    gap: 1.5rem;
+}
+
+.carrinho-vazio i {
+    font-size: 4rem;
+    color: var(--primaria);
+    opacity: 0.6;
+}
+
+.carrinho-vazio p {
+    font-size: 1.2rem;
+    color: var(--claro);
+    opacity: 0.7;
+    margin: 0;
+}
+
+.btn-voltar {
+    background: linear-gradient(135deg, var(--primaria), var(--secundaria));
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-voltar::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.btn-voltar:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-voltar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(234, 88, 12, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+/* Item individual do carrinho */
+.carrinho-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--vidro-borda);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.carrinho-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(217, 119, 6, 0.15);
+    border-color: var(--primaria);
+}
+
+.item-imagem {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.item-nome {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--claro);
+    margin: 0;
+}
+
+.item-preco {
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.item-controles {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.quantidade-controle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+    padding: 0.5rem;
+    border: 1px solid var(--vidro-borda);
+}
+
+.btn-quantidade {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primaria);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-quantidade:hover {
+    background: var(--secundaria);
+    transform: scale(1.05);
+}
+
+.quantidade-valor {
+    font-weight: 600;
+    color: var(--claro);
+    min-width: 20px;
+    text-align: center;
+}
+
+.btn-remover {
+    background: var(--erro);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.btn-remover:hover {
+    background: #dc2626;
+    transform: scale(1.05);
+}
+
+/* Resumo do pedido */
+.resumo-pedido {
+    background: var(--vidro);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--vidro-borda);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+}
+
+.resumo-pedido h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--claro);
+    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.resumo-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--claro);
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--vidro-borda);
+    margin-bottom: 2rem;
+}
+
+.resumo-total span:last-child {
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Formas de pagamento */
+.formas-pagamento {
+    margin-bottom: 2rem;
+}
+
+.formas-pagamento h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--claro);
+    margin-bottom: 1rem;
+}
+
+.forma {
+    display: block;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.forma input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.forma-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid var(--vidro-borda);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.forma input:checked + .forma-content {
+    border-color: var(--primaria);
+    background: rgba(217, 119, 6, 0.1);
+    transform: translateX(4px);
+}
+
+.forma:hover .forma-content {
+    border-color: var(--primaria);
+    transform: translateX(2px);
+}
+
+.forma-content i {
+    font-size: 1.2rem;
+    color: var(--primaria);
+    width: 20px;
+    text-align: center;
+}
+
+.forma-content span {
+    font-weight: 600;
+    color: var(--claro);
+}
+
+/* Botão confirmar */
+#btn-confirmar {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primaria), var(--secundaria));
+    border: none;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(217, 119, 6, 0.3);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#btn-confirmar::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+#btn-confirmar:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+#btn-confirmar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(234, 88, 12, 0.4);
+}
+
+#btn-confirmar:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#btn-confirmar:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+#btn-confirmar:disabled::before {
+    display: none;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .carrinho-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-top: 120px;
+        padding: 1.5rem;
+    }
+    
+    .resumo-pedido {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .carrinho-container {
+        margin-top: 140px;
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+    
+    .carrinho-itens,
+    .resumo-pedido {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+    
+    .carrinho-itens h2 {
+        font-size: 1.8rem;
+    }
+    
+    .carrinho-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .item-info {
+        width: 100%;
+    }
+    
+    .item-controles {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .item-imagem {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+}
+
+@media (max-width: 480px) {
+    .carrinho-container {
+        padding: 0.5rem;
+        margin-top: 140px;
+    }
+    
+    .carrinho-itens,
+    .resumo-pedido {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+    
+    .carrinho-itens h2 {
+        font-size: 1.5rem;
+    }
+    
+    .resumo-pedido h3 {
+        font-size: 1.3rem;
+    }
+    
+    .carrinho-vazio {
+        padding: 2rem 1rem;
+    }
+    
+    .carrinho-vazio i {
+        font-size: 3rem;
+    }
+    
+    .quantidade-controle {
+        gap: 0.3rem;
+        padding: 0.3rem;
+    }
+    
+    .btn-quantidade {
+        width: 28px;
+        height: 28px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animações */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.carrinho-itens {
+    animation: slideInLeft 0.6s ease forwards;
+}
+
+.resumo-pedido {
+    animation: slideInRight 0.6s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.carrinho-item {
+    animation: slideInLeft 0.4s ease forwards;
+}
+
+.carrinho-item:nth-child(even) {
+    animation-delay: 0.1s;
+}
+
+.carrinho-item:nth-child(odd) {
+    animation-delay: 0.2s;
+}
+
+/* Estados de foco para acessibilidade */
+.btn-quantidade:focus,
+.btn-remover:focus,
+#btn-confirmar:focus,
+.btn-voltar:focus {
+    outline: 2px solid var(--primaria);
+    outline-offset: 2px;
+}
+
+.forma input:focus + .forma-content {
+    outline: 2px solid var(--primaria);
+    outline-offset: 2px;
+}
+
+/* Transições suaves para mudanças de estado */
+.carrinho-item,
+.resumo-total,
+.forma-content {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Melhorias visuais */
+.resumo-pedido::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    border-radius: 20px 20px 0 0;
+}
+
+.carrinho-itens::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    border-radius: 20px 20px 0 0;
+}
+
